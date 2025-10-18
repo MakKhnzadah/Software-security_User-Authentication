@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Setup 2FA{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h3>Setup Two-Factor Authentication</h3>
+            </div>
+            <div class="card-body">
+                <div class="mfa-container">
+                    <p>Scan this QR code with your authenticator app (like Google Authenticator or Authy):</p>
+                    <div class="qr-code">
+                        <img src="{{ qr_code }}" alt="2FA QR Code">
+                    </div>
+                    
+                    <p>Or enter this code manually in your app:</p>
+                    <div class="p-2 bg-light border rounded mb-3">
+                        <strong>{{ secret_key }}</strong>
+                    </div>
+                    
+                    
+                </div>
+                
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="token" class="form-label">Verification Code</label>
+                        <input type="text" class="form-control" id="token" name="token" 
+                               placeholder="Enter the 6-digit code from your app" required>
+                        <small class="form-text text-muted">Enter the code from your authenticator app to verify setup</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Verify & Complete Setup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth Troubleshooting Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        h2 {
+            color: #3498db;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border-left: 3px solid #3498db;
+            padding: 10px;
+            overflow-x: auto;
+        }
+        .important {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .steps {
+            margin-left: 20px;
+        }
+        .steps li {
+            margin-bottom: 10px;
+        }
+        .code {
+            font-family: monospace;
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>OAuth Troubleshooting Guide</h1>
+        
+        <div class="important">
+            <strong>Error Message:</strong> authlib.integrations.base_client.errors.OAuthError: invalid_client: Unauthorized
+        </div>
+        
+        <h2>What This Error Means</h2>
+        <p>
+            This error occurs when Google cannot authenticate your OAuth client, typically due to:
+        </p>
+        <ul>
+            <li>Incorrect client secret</li>
+            <li>Mismatched client ID and client secret</li>
+            <li>OAuth consent screen not properly configured</li>
+            <li>Application not in the correct publishing state</li>
+        </ul>
+        
+        <h2>Your Current OAuth Configuration</h2>
+        <pre>
+Client ID: 213421466791-rhthoqnhiapqgiksdd9g1rf7kqa118tm.apps.googleusercontent.com
+Client Secret: GOCSP***********************************
+Redirect URI: http://localhost:5000/oauth/callback
+        </pre>
+        
+        <h2>How to Fix It</h2>
+        <ol class="steps">
+            <li>
+                <strong>Go to the Google Cloud Console</strong>
+                <br>
+                <a href="https://console.cloud.google.com/apis/credentials" target="_blank">Open Google Cloud Console Credentials</a>
+            </li>
+            <li>
+                <strong>Click on your OAuth Client ID</strong> (213421466791-rhthoqnhiapqgiksdd9g1rf7kqa118tm)
+            </li>
+            <li>
+                <strong>Verify the Client Secret</strong> - Make sure it matches what's in your app.py file
+            </li>
+            <li>
+                <strong>Check Authorized Redirect URIs</strong> - Make sure it includes <span class="code">http://localhost:5000/oauth/callback</span>
+            </li>
+            <li>
+                <strong>Verify OAuth Consent Screen Configuration</strong>
+                <ul>
+                    <li>Check that you have added your email as a test user</li>
+                    <li>Make sure the required scopes are enabled (email, profile, openid)</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Reset Client Secret</strong> - If necessary, you can reset your client secret and update it in your app.py file
+            </li>
+        </ol>
+        
+        <h2>Alternative Approach</h2>
+        <p>
+            If you're having trouble with the Google OAuth client, consider these options for your assignment:
+        </p>
+        <ul>
+            <li><strong>Create a new OAuth client</strong> - Sometimes starting fresh can resolve configuration issues</li>
+            <li><strong>Document the issue</strong> - Take screenshots of the error and configuration for your assignment report</li>
+            <li><strong>Focus on other authentication mechanisms</strong> - Your assignment can still be completed by focusing on password authentication and 2FA</li>
+        </ul>
+    </div>
+</body>
+</html>

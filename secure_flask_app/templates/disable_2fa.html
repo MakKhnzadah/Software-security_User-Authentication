@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Disable 2FA{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h3>Disable Two-Factor Authentication</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h4 class="alert-heading">Security Warning!</h4>
+                    <p>You're about to disable two-factor authentication for your account. This will make your account less secure.</p>
+                    <p>Please confirm your password to proceed.</p>
+                </div>
+                
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Your Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                        <small class="form-text text-muted">Enter your current password to confirm this action</small>
+                    </div>
+                    <button type="submit" class="btn btn-danger">Disable 2FA</button>
+                    <a href="{{ url_for('profile') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

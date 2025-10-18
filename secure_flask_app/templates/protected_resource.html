@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Protected Resource{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>Protected Resource</h3>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-success">
+            <h4 class="alert-heading">Access Granted!</h4>
+            <p>You have successfully authenticated and accessed this protected resource.</p>
+        </div>
+        
+        <h4>User Information</h4>
+        <table class="table table-striped">
+            <tr>
+                <th>Username:</th>
+                <td>{{ user.username }}</td>
+            </tr>
+            <tr>
+                <th>Email:</th>
+                <td>{{ user.email }}</td>
+            </tr>
+            <tr>
+                <th>Authentication Method:</th>
+                <td>
+                    {% if user.oauth_user %}
+                    <span class="badge bg-primary">OAuth</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Traditional</span>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>2FA Enabled:</th>
+                <td>
+                    {% if user.two_factor_enabled %}
+                    <span class="badge bg-success">Yes</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark">No</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+        
+        <h4 class="mt-4">Secure API Data</h4>
+        <div class="p-3 bg-light border rounded">
+            <pre>{{ api_data | tojson(indent=2) }}</pre>
+        </div>
+        
+        <div class="mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

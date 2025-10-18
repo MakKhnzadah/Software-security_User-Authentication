@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirect to Localhost</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        p {
+            line-height: 1.5;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .warning {
+            background-color: #fcf8e3;
+            border-left: 5px solid #f0ad4e;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>OAuth Testing Guide</h1>
+        
+        <div class="warning">
+            <strong>Important!</strong> For OAuth to work correctly, you must access your app using <code>localhost:5000</code>, not your IP address.
+        </div>
+        
+        <p>
+            You're currently accessing this app using your IP address (<code>192.168.x.x</code>), but for OAuth to work correctly with Google,
+            you need to use <code>localhost:5000</code> instead.
+        </p>
+        
+        <p>
+            This is because Google OAuth only allows redirects to the exact URLs configured in your Google Cloud Console.
+            Since you registered <code>http://localhost:5000/oauth/callback</code>, you must access your app via localhost.
+        </p>
+        
+        <a href="http://localhost:5000" class="btn">Access via localhost:5000</a>
+        
+        <h2>Troubleshooting Steps</h2>
+        <ol>
+            <li>Make sure your Google Cloud Console has <code>http://localhost:5000/oauth/callback</code> as the redirect URI</li>
+            <li>Check that your client ID and secret are correctly configured in app.py</li>
+            <li>Restart your Flask app after making any changes</li>
+            <li>Always access the app via <code>localhost:5000</code> when testing OAuth</li>
+        </ol>
+    </div>
+</body>
+</html>
